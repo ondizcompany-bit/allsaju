@@ -5,6 +5,7 @@ import { Toaster } from "sonner";
 import { Noto_Serif_KR } from "next/font/google";
 import { siteConfig, businessInfo } from "@/config/site";
 import Logo from "@/components/ui/Logo";
+import { InflowCapture } from "@/components/InflowCapture";
 import "./globals.css";
 
 const META_PIXEL_ID = "1922615195096737";
@@ -92,6 +93,8 @@ export default async function RootLayout({ children }: { children: React.ReactNo
         <main className="min-h-[calc(100vh-7rem)]">{children}</main>
         <SiteFooter />
         <Toaster position="top-center" />
+        {/* 손님 유입 경로(utm/fbclid/referrer) 첫 방문 시 쿠키 저장 */}
+        <InflowCapture />
       </body>
     </html>
   );

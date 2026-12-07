@@ -4,6 +4,7 @@ import { useState } from "react";
 import { toast } from "sonner";
 import { Button } from "@/components/ui/button";
 import { loadTossPayments, ANONYMOUS } from "@tosspayments/tosspayments-sdk";
+import { getTossInflowMetadata } from "@/lib/inflow";
 
 const CLIENT_KEY = process.env.NEXT_PUBLIC_TOSS_CLIENT_KEY || "test_ck_DpexMgkW36zEjXK9MZR43GbR5ozO";
 
@@ -33,6 +34,8 @@ export function TossWidget({ orderId, amount, productName, customerEmail, succes
         successUrl: successUrl ?? `${window.location.origin}/checkout/success`,
         failUrl: failUrl ?? `${window.location.origin}/checkout/fail`,
         customerEmail: customerEmail ?? undefined,
+        // 손님 유입 경로 (토스 결제 내역에서 확인용). 금액·상품·결제 흐름에는 영향 없음
+        metadata: getTossInflowMetadata(),
       });
     } catch (err: unknown) {
       setPaying(false);
