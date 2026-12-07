@@ -6,8 +6,10 @@
 // - 이미 쿠키가 있으면 덮어쓰지 않는다 (처음 들어온 경로 유지).
 // - 모든 함수는 브라우저에서만 동작하고, 실패해도 예외를 던지지 않는다 (결제 흐름 보호).
 
-const COOKIE_NAME = "ms_inflow";
-const MAX_AGE_SEC = 60 * 60 * 24 * 30; // 30일
+export const INFLOW_COOKIE_NAME = "ms_inflow";
+const COOKIE_NAME = INFLOW_COOKIE_NAME;
+export const INFLOW_MAX_AGE_SEC = 60 * 60 * 24 * 30; // 30일
+const MAX_AGE_SEC = INFLOW_MAX_AGE_SEC;
 
 export type InflowData = {
   source?: string;   // utm_source (fbclid가 있으면 "meta")
